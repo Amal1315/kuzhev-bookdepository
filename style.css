@@ -1,0 +1,57 @@
+/* Кужев. Календарь чтения */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }   /* листание пальцем не уводит со страницы */
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+input { font: inherit; color: inherit; }
+input::-webkit-date-and-time-value { text-align: left; }
+.file { position: relative; cursor: pointer; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within { outline: 3px solid currentColor; outline-offset: 2px; }
+#zoom { margin: auto; padding: 0; border: 0; background: none; }
+#zoom img { display: block; max-width: 94vw; max-height: 88dvh; }
+#zoom::backdrop { background: rgb(0 0 0 / .8); }
+:root { --ink: #23205a; --pink: #d11f5f; --grey: #67658a; }
+body { font: 400 17px/1.4 Ubuntu, sans-serif; color: var(--ink); background: #fff; }
+section { min-height: 100dvh; display: flex; flex-direction: column; padding: calc(18px + env(safe-area-inset-top)) 20px calc(10px + env(safe-area-inset-bottom)); }
+h1 { font-size: 25px; font-weight: 700; }
+.sub { min-height: 44px; display: flex; align-items: center; gap: 14px; color: var(--grey); }
+#toggleCount { min-height: 44px; border: 0; background: none; padding: 0; font-size: 15px; color: var(--pink); }
+h2 { font-size: 17px; font-weight: 500; color: var(--pink); padding: 20px 0 6px; border-bottom: 2px solid var(--pink); }
+.day { display: grid; grid-template-columns: 74px 1fr 28px; align-items: center; width: 100%; min-height: 78px; padding: 8px 0; border: 0; border-bottom: 1px solid #dcdbe8; background: none; text-align: left; }
+.day .number { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+.day b { display: block; font-size: 18px; font-weight: 500; line-height: 1.25; }
+.day small { font-size: 15px; color: var(--grey); }
+.day.done .number { color: #b3b1cb; }
+.day svg { width: 26px; fill: none; stroke: #1b7d55; stroke-width: 3; }
+#empty { padding: 50px 0; }
+#new { min-height: 58px; margin-top: 26px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 500; font-size: 18px; }
+footer { margin-top: auto; padding-top: 22px; font-size: 14px; color: var(--grey); }
+.bar, .turn { display: flex; align-items: center; justify-content: space-between; }
+.bar button { min-height: 46px; min-width: 46px; border: 0; background: none; font-size: 28px; }
+#back { font-size: 17px; color: var(--pink); padding: 0; }
+button:disabled { opacity: .3; }
+form { display: grid; gap: 16px; margin-top: 10px; }
+.title { font-size: 15px; color: var(--grey); }
+.title input { width: 100%; height: 58px; border: 0; padding: 0; border-radius: 0; background: none; font-size: 25px; font-weight: 700; color: var(--ink); }
+.when { display: grid; grid-template-columns: 3fr 2fr; background: var(--ink); color: #fff; border-radius: 10px; }
+.when label { padding: 12px 16px; font-size: 15px; min-width: 0; }
+.when label + label { border-left: 1px solid #55518f; }
+.when input { width: 100%; height: 40px; border: 0; padding: 0; background: none; font-size: 19px; font-weight: 500; color-scheme: dark; }
+.read { position: relative; display: block; }
+.read input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.read span { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 500; }
+.read span::after { content: 'Нет'; }
+.read :checked + span { background: #1b7d55; border-color: #1b7d55; color: #fff; }
+.read :checked + span::after { content: 'Да'; }
+.read :focus-visible + span { outline: 3px solid var(--pink); outline-offset: 2px; }
+.cover { min-height: 90px; display: grid; place-items: center; border: 2px dashed #b3b1cb; border-radius: 10px; color: var(--grey); overflow: hidden; }
+.cover button { border: 0; padding: 10px; background: none; }
+.cover img { display: block; max-height: 230px; max-width: 100%; }
+.shoot { display: flex; justify-content: space-between; }
+.file { min-height: 44px; display: grid; place-items: center; color: var(--pink); font-weight: 500; }
+#report { min-height: 56px; border: 0; border-radius: 10px; background: var(--pink); color: #fff; font-weight: 500; }
+#delete { min-height: 46px; border: 0; background: none; color: var(--grey); text-decoration: underline; }
